@@ -14,6 +14,8 @@ The audience is faculty, many of them new to Claude and on Free accounts. Anythi
 - `wcc-canvas-ready.skill`: the installable build of that folder (a ZIP archive named .skill, which Claude's Upload new version button requires). Never edit by hand. Rebuild at release time.
 - `VERSION`: one line, read over the network by `scripts/check_update.py` in installed copies. Changing it on `main` tells every installed copy that an update exists.
 - `docs/`: the faculty guide (CC BY 4.0).
+- `pyproject.toml` and `package/`: build the Python package `wcc-canvas-ready` for Microsoft 365 Copilot. It carries `wcc-canvas-ready/` unchanged and takes its version from `VERSION`. Publishing it to PyPI updates every Copilot user at once, so treat a PyPI publish as a release. Not released yet.
+- `copilot/`: the Copilot agent's instructions (`instructions.md`, at most 8,000 characters, pasted into the agent) and its setup and test notes (`README.md`).
 - `CHANGELOG.md`, `README.md`, `NOTICE`, `LICENSE`, `CONTRIBUTING.md`.
 
 ## Rules for working here

@@ -1,0 +1,54 @@
+# Builds the Python package `wcc-canvas-ready` for Microsoft 365 Copilot (see copilot/README.md).
+# The package carries the skill folder unchanged: wcc-canvas-ready/ becomes wcc_canvas_ready/skill/.
+# Its version is read from VERSION, so the package and the skill always share one number.
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "wcc-canvas-ready"
+dynamic = ["version"]
+description = "Fixes Word, PowerPoint, Excel, PDF and HTML course files so they pass Panorama in Whatcom Community College's Canvas. The WCC Canvas Ready skill, packaged for Microsoft 365 Copilot."
+readme = "package/README.md"
+requires-python = ">=3.9"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "Aaron Booker" }]
+# No version pins: Copilot's sandbox already has most of these, and pins would make pip replace them.
+dependencies = [
+    "python-docx",
+    "python-pptx",
+    "openpyxl",
+    "lxml",
+    "pillow",
+    "pikepdf",
+    "pdfplumber",
+    "pymupdf",
+    "numpy",
+    "wordfreq",
+    "beautifulsoup4",
+    "playwright",
+    "pytesseract",
+]
+
+[project.urls]
+Source = "https://github.com/aaronbooker/wcc-canvas-ready"
+Changelog = "https://github.com/aaronbooker/wcc-canvas-ready/blob/main/CHANGELOG.md"
+
+[project.scripts]
+wcc-canvas-ready = "wcc_canvas_ready.cli:main"
+
+[tool.hatch.version]
+path = "VERSION"
+pattern = "(?P<version>\\d+(?:\\.\\d+)+)"
+
+[tool.hatch.build.targets.wheel]
+packages = ["package/wcc_canvas_ready"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"wcc-canvas-ready" = "wcc_canvas_ready/skill"
+
+[tool.hatch.build.targets.sdist]
+include = ["/pyproject.toml", "/VERSION", "/LICENSE", "/NOTICE", "/package", "/wcc-canvas-ready"]
+exclude = ["__pycache__", "*.pyc"]
